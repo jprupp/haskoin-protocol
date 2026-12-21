@@ -16,7 +16,7 @@
     # haskoin-core 5 is not released: its master commit (see stack.yaml),
     # and the libraries of the owner at the commits that it pins
     haskoin-core = {
-      url = "github:jprupp/haskoin-core/02dc916b1760f8f8ecad683de105506f9ab8e9e1";
+      url = "github:jprupp/haskoin-core/cca6319703031eda79ec2de72de22089cfffae84";
       flake = false;
     };
     murmur3 = {
