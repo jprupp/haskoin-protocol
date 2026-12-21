@@ -7,4 +7,3 @@ dist-*
 .stack-work-docs/
 cabal.project.local
 .ghc.environment.*
-haskoin-protocol.cabal

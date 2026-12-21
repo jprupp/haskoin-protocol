@@ -1,0 +1,94 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           haskoin-protocol
+version:        0.1.0
+synopsis:       The peer-to-peer protocols of Bitcoin Core and Bitcoin Cash Node as pure state machines
+description:    A frozen reference of the peer-to-peer protocols of Bitcoin Core 32.1 and Bitcoin Cash Node 29.2.0, written as pure state machines, for simulating peers in tests. Please see the README on GitHub at <https://github.com/jprupp/haskoin-protocol#readme>
+category:       Bitcoin, Network
+homepage:       https://github.com/jprupp/haskoin-protocol#readme
+bug-reports:    https://github.com/jprupp/haskoin-protocol/issues
+author:         JP Rupp
+maintainer:     jprupp@protonmail.ch
+license:        MIT
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/jprupp/haskoin-protocol
+
+library
+  exposed-modules:
+      Haskoin.Protocol
+      Haskoin.Protocol.BitcoinCashNode
+      Haskoin.Protocol.BitcoinCashNode.Blocks
+      Haskoin.Protocol.BitcoinCashNode.Constants
+      Haskoin.Protocol.BitcoinCashNode.Handshake
+      Haskoin.Protocol.BitcoinCashNode.Options
+      Haskoin.Protocol.BitcoinCashNode.Relay
+      Haskoin.Protocol.BitcoinCashNode.State
+      Haskoin.Protocol.BitcoinCore
+      Haskoin.Protocol.BitcoinCore.Blocks
+      Haskoin.Protocol.BitcoinCore.Constants
+      Haskoin.Protocol.BitcoinCore.Handshake
+      Haskoin.Protocol.BitcoinCore.Machine
+      Haskoin.Protocol.BitcoinCore.Relay
+      Haskoin.Protocol.BitcoinCore.State
+      Haskoin.Protocol.Params
+      Haskoin.Protocol.Types
+      Haskoin.Protocol.Wire.Block
+      Haskoin.Protocol.Wire.BlockFilter
+      Haskoin.Protocol.Wire.Bloom
+      Haskoin.Protocol.Wire.Common
+      Haskoin.Protocol.Wire.CompactBlock
+      Haskoin.Protocol.Wire.Merkle
+      Haskoin.Protocol.Wire.Message
+  other-modules:
+      Paths_haskoin_protocol
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat
+  build-depends:
+      base >=4.20 && <5
+    , bytestring >=0.11 && <0.13
+    , containers >=0.6.2.1 && <0.8
+    , deepseq >=1.4.4.0 && <1.6
+    , hashable >=1.3.0.0 && <1.6
+    , haskoin-core >=4.0 && <5.1
+    , network >=3.1.1.1 && <3.3
+    , persist ==1.0.*
+    , text >=2.0 && <2.2
+    , vector >=0.12.1.2 && <0.14
+  default-language: Haskell2010
+
+test-suite spec
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Haskoin.Protocol.BitcoinCashNodeSpec
+      Haskoin.Protocol.BitcoinCoreSpec
+      Paths_haskoin_protocol
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -threaded -rtsopts -with-rtsopts=-N
+  build-tool-depends:
+      hspec-discover:hspec-discover
+  build-depends:
+      base >=4.20 && <5
+    , bytestring >=0.11 && <0.13
+    , containers >=0.6.2.1 && <0.8
+    , deepseq >=1.4.4.0 && <1.6
+    , haskoin-core >=4.0 && <5.1
+    , haskoin-protocol
+    , hspec >=2.7.1 && <2.12
+    , network >=3.1 && <3.3
+    , persist ==1.0.*
+    , text >=2.0 && <2.2
+  default-language: Haskell2010
