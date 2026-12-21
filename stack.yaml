@@ -1,0 +1,14 @@
+resolver: nightly-2026-12-18
+# haskoin-core 5 is not released: its master commit (flake.nix pins the
+# same), and the libraries of the owner at the commits that it pins
+extra-deps:
+  - git: https://github.com/jprupp/haskoin-core
+    commit: 02dc916b1760f8f8ecad683de105506f9ab8e9e1
+  - git: https://github.com/jprupp/murmur3
+    commit: ff58a70e3914dde118fd1537ce0defb3d21fef9f
+  - git: https://github.com/jprupp/secp256k1-haskell
+    commit: ddde2cd669733c70e7beed25be17734c75504b0b
+  - git: https://github.com/jprupp/warpy
+    commit: d6a72ea6cb0f05ad1616aa33cb676c3a0f5406ff
+nix:
+  packages: [secp256k1, pkg-config, zlib]
