@@ -167,8 +167,8 @@ where
 import Control.Monad (forM_, unless, void, when)
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as BS
+import Data.Bytewise qualified as P
 import Data.Map.Strict qualified as Map
-import Data.Persist qualified as P
 import Data.Word (Word64)
 import Haskoin.Block.Common (BlockHash)
 import Haskoin.Network.Constants (KnownNetwork)

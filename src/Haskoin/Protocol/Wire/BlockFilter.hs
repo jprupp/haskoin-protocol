@@ -30,7 +30,7 @@ where
 
 import Control.DeepSeq
 import Data.ByteString (ByteString)
-import Data.Persist
+import Data.Bytewise
 import Data.Word (Word32, Word8)
 import GHC.Generics (Generic)
 import Haskoin.Block.Common (BlockHash)
@@ -56,7 +56,7 @@ data GetCFilters = GetCFilters
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist GetCFilters where
+instance Serial GetCFilters where
   get = GetCFilters <$> get @Word8 <*> getLE @Word32 <*> get
   put g = do
     put @Word8 g.filterType
@@ -74,7 +74,7 @@ data CFilter = CFilter
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist CFilter where
+instance Serial CFilter where
   get = CFilter <$> get @Word8 <*> get <*> getVarIntBytes
   put c = do
     put @Word8 c.filterType
@@ -94,7 +94,7 @@ data GetCFHeaders = GetCFHeaders
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist GetCFHeaders where
+instance Serial GetCFHeaders where
   get = GetCFHeaders <$> get @Word8 <*> getLE @Word32 <*> get
   put g = do
     put @Word8 g.filterType
@@ -118,7 +118,7 @@ data CFHeaders = CFHeaders
 
 -- | A message of more than 'maxFilterHashes' filter hashes fails the parse,
 -- as BIP 157 requires.
-instance Persist CFHeaders where
+instance Serial CFHeaders where
   get =
     CFHeaders
       <$> get @Word8
@@ -141,7 +141,7 @@ data GetCFCheckpt = GetCFCheckpt
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist GetCFCheckpt where
+instance Serial GetCFCheckpt where
   get = GetCFCheckpt <$> get @Word8 <*> get
   put g = do
     put @Word8 g.filterType
@@ -158,7 +158,7 @@ data CFCheckpt = CFCheckpt
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist CFCheckpt where
+instance Serial CFCheckpt where
   get = CFCheckpt <$> get @Word8 <*> get <*> getVarIntList get
   put c = do
     put @Word8 c.filterType

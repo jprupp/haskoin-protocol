@@ -29,7 +29,7 @@ where
 import Control.DeepSeq
 import Control.Monad (liftM2)
 import Data.Bits (shiftL)
-import Data.Persist
+import Data.Bytewise
 import Data.Word (Word32)
 import GHC.Generics (Generic)
 import Haskoin.Block.Common
@@ -61,7 +61,7 @@ data GetBlocks = GetBlocks
 
 -- | A locator of more than 'maxLocatorSize' hashes fails the parse. Bitcoin
 -- Core and Bitcoin Cash Node disconnect a peer that sends one.
-instance Persist GetBlocks where
+instance Serial GetBlocks where
   get =
     GetBlocks
       <$> getLE @Word32
@@ -88,7 +88,7 @@ data GetHeaders = GetHeaders
 
 -- | A locator of more than 'maxLocatorSize' hashes fails the parse. Bitcoin
 -- Core and Bitcoin Cash Node disconnect a peer that sends one.
-instance Persist GetHeaders where
+instance Serial GetHeaders where
   get =
     GetHeaders
       <$> getLE @Word32
@@ -113,7 +113,7 @@ newtype Headers = Headers
 -- | A message of more than 'maxHeadersSize' headers fails the parse, as soon
 -- as the count is read. Bitcoin Core and Bitcoin Cash Node check the count
 -- before they read the headers, and punish a peer that sends more.
-instance Persist Headers where
+instance Serial Headers where
   get =
     Headers <$> getVarIntListMax "headers" maxHeadersSize (liftM2 (,) get get)
   put (Headers xs) =

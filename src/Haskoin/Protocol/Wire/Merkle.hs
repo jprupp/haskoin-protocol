@@ -30,8 +30,8 @@ import Control.DeepSeq
 import Control.Monad (replicateM, when)
 import Data.Bits
 import Data.ByteString qualified as B
+import Data.Bytewise
 import Data.Hashable
-import Data.Persist
 import Data.Vector qualified as V
 import Data.Word (Word32, Word8)
 import GHC.Generics
@@ -87,7 +87,7 @@ merkleBlockContent mb = (mb.header, mb.txn, mb.hashes, encodeMerkleFlags mb.flag
 -- such and the second as unused flag bits. Checking them here, before the
 -- hashes and the flags are read, bounds the memory that a peer can make the
 -- parser use. The flag bytes are kept packed and unpacked on demand.
-instance Persist MerkleBlock where
+instance Serial MerkleBlock where
   get = do
     header <- get
     ntx <- getLE @Word32

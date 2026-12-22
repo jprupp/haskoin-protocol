@@ -65,8 +65,8 @@ import Control.Monad (unless, when)
 import Data.Bits ((.&.), (.|.))
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as B
+import Data.Bytewise qualified as P
 import Data.Int (Int64)
-import Data.Persist qualified as P
 import Data.Word (Word64)
 import Haskoin.Network.Constants (KnownNetwork)
 import Haskoin.Protocol.BitcoinCore.Constants

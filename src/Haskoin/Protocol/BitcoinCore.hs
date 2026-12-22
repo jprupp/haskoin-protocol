@@ -136,8 +136,8 @@ where
 
 import Control.Monad (unless, when)
 import Data.ByteString qualified as B
+import Data.Bytewise qualified as P
 import Data.Int (Int32)
-import Data.Persist qualified as P
 import Data.Word (Word64, Word8)
 import Haskoin.Network.Constants (KnownNetwork)
 import Haskoin.Protocol.BitcoinCore.Blocks

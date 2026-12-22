@@ -13,9 +13,9 @@
 module Haskoin.Protocol.BitcoinCoreSpec (spec) where
 
 import Data.ByteString qualified as B
+import Data.Bytewise qualified as P
 import Data.Int (Int32)
 import Data.Maybe (isJust, isNothing)
-import Data.Persist qualified as P
 import Data.Sequence qualified as Seq
 import Data.Set qualified as Set
 import Data.String (IsString, fromString)

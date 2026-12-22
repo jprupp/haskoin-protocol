@@ -64,8 +64,8 @@ import Data.Bits ((.&.))
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as BS
 import Data.ByteString.Char8 qualified as C
+import Data.Bytewise qualified as P
 import Data.Int (Int64)
-import Data.Persist qualified as P
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
 import Data.Word (Word64)

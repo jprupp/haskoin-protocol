@@ -1,9 +1,14 @@
 resolver: nightly-2026-12-18
-# haskoin-core 5 is not released: its master commit (flake.nix pins the
-# same), and the libraries of the owner at the commits that it pins
+# haskoin-core 5 is not released: its commit (flake.nix pins the same), and
+# the libraries of the owner at the commits that it pins.
+# TEMPORARY: haskoin-core is on its branch own-serial and bytewise on its
+# branch first-release (until it is on Hackage); at their release, replace
+# the entries with the versions on Hackage, and the git inputs of flake.nix.
 extra-deps:
   - git: https://github.com/jprupp/haskoin-core
-    commit: 3af5dda497c21336ec8c628a1c9b4cdf373f546c
+    commit: 89051633c7f6103a739a8d25a3dcea67d41722cd
+  - git: https://github.com/jprupp/bytewise
+    commit: f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9
   - git: https://github.com/jprupp/murmur3
     commit: da9625037629036d5673f15426356dda23fb75a1
   - git: https://github.com/jprupp/secp256k1-haskell

@@ -30,7 +30,7 @@ import Control.DeepSeq
 import Control.Monad (unless, when)
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as B
-import Data.Persist
+import Data.Bytewise
 import Data.Word (Word32)
 import GHC.Generics (Generic)
 import Haskoin.Block.Common
@@ -44,7 +44,6 @@ import Haskoin.Protocol.Wire.Common
 import Haskoin.Protocol.Wire.CompactBlock
 import Haskoin.Protocol.Wire.Merkle
 import Haskoin.Transaction.Common
-import Haskoin.Util.Helpers (lookAhead)
 
 -- | Data type representing the header of a 'Message'. All messages sent between
 -- nodes contain a message header.
@@ -60,7 +59,7 @@ data MessageHeader = MessageHeader
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist MessageHeader where
+instance Serial MessageHeader where
   get =
     MessageHeader
       <$> getBE @Word32

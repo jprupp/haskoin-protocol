@@ -90,9 +90,9 @@ module Haskoin.Protocol.BitcoinCore.Constants
 where
 
 import Data.ByteString (ByteString)
+import Data.Bytewise qualified as P
 import Data.Int (Int32, Int64)
 import Data.Maybe (fromMaybe)
-import Data.Persist qualified as P
 import Data.Text (Text)
 import Data.Word (Word32, Word64)
 import Haskoin.Protocol.Types

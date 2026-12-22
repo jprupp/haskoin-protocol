@@ -33,8 +33,8 @@ where
 import Control.DeepSeq
 import Control.Monad (when)
 import Data.Bits (shiftL, shiftR, (.|.))
+import Data.Bytewise
 import Data.Maybe (isNothing)
-import Data.Persist
 import Data.Word (Word16, Word32, Word64, Word8)
 import GHC.Generics (Generic)
 import Haskoin.Block.Common (BlockHash, BlockHeader)
@@ -59,7 +59,7 @@ data SendCompact = SendCompact
   }
   deriving (Eq, Show, Read, Generic, NFData)
 
-instance Persist SendCompact where
+instance Serial SendCompact where
   get = SendCompact <$> ((/= 0) <$> get @Word8) <*> getLE @Word64
   put (SendCompact a v) = do
     put @Word8 (if a then 1 else 0)
@@ -128,7 +128,7 @@ data CompactBlock n = CompactBlock
 -- | This form knows no network, so it takes positions of up to 32 bits and
 -- reads transactions in the extended format. Use 'getCompactBlock' for a
 -- message from a peer.
-instance (KnownChain n) => Persist (CompactBlock n) where
+instance (KnownChain n) => Serial (CompactBlock n) where
   get = compactBlockWith maxBound get
 
   put c = do
@@ -150,7 +150,7 @@ data GetBlockTxn = GetBlockTxn
 
 -- | This form knows no network, so it takes positions of up to 32 bits. Use
 -- 'getGetBlockTxn' for a message from a peer.
-instance Persist GetBlockTxn where
+instance Serial GetBlockTxn where
   get = GetBlockTxn <$> get <*> getDifferentialList maxBound return
   put g = do
     put g.hash
@@ -165,7 +165,7 @@ data BlockTxn n = BlockTxn
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance (KnownChain n) => Persist (BlockTxn n) where
+instance (KnownChain n) => Serial (BlockTxn n) where
   get = BlockTxn <$> get <*> getVarIntList get
   put b = do
     put b.hash

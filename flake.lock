@@ -1,19 +1,36 @@
 {
   "nodes": {
+    "bytewise": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797951680,
+        "narHash": "sha256-MIjuqo5ZMPGuC8YBysfam+y/3OsJ+4CbJvwURL2IFss=",
+        "owner": "jprupp",
+        "repo": "bytewise",
+        "rev": "f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jprupp",
+        "repo": "bytewise",
+        "rev": "f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9",
+        "type": "github"
+      }
+    },
     "haskoin-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797900245,
-        "narHash": "sha256-fgCIRGtTrzqi7jlKiFOcOVo7ohQMGwoV0isVTgOzik4=",
+        "lastModified": 1797952119,
+        "narHash": "sha256-1cdn7Xw/E8ZHABQSA4DeSLRP2AUghclqF8HdfuAAcT8=",
         "owner": "jprupp",
         "repo": "haskoin-core",
-        "rev": "3af5dda497c21336ec8c628a1c9b4cdf373f546c",
+        "rev": "89051633c7f6103a739a8d25a3dcea67d41722cd",
         "type": "github"
       },
       "original": {
         "owner": "jprupp",
         "repo": "haskoin-core",
-        "rev": "3af5dda497c21336ec8c628a1c9b4cdf373f546c",
+        "rev": "89051633c7f6103a739a8d25a3dcea67d41722cd",
         "type": "github"
       }
     },
@@ -52,6 +69,7 @@
     },
     "root": {
       "inputs": {
+        "bytewise": "bytewise",
         "haskoin-core": "haskoin-core",
         "murmur3": "murmur3",
         "nixpkgs": "nixpkgs",

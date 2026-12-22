@@ -34,8 +34,8 @@ import Control.DeepSeq
 import Control.Monad (guard, when)
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as BS
+import Data.Bytewise (Serial (..), runGet)
 import Data.Maybe (fromMaybe)
-import Data.Persist (Persist (..), runGet)
 import Data.Proxy (Proxy (..))
 import Data.Sequence qualified as S
 import Data.Word
@@ -54,7 +54,7 @@ newtype FilterLoad = FilterLoad {filter :: BloomFilter}
   deriving (Eq, Show, Read, Generic)
   deriving newtype (NFData)
 
-instance Persist FilterLoad where
+instance Serial FilterLoad where
   get = FilterLoad <$> get
   put (FilterLoad f) = put f
 
@@ -66,7 +66,7 @@ newtype FilterAdd = FilterAdd {get :: ByteString}
 
 -- | An element longer than 'maxFilterAddSize' fails the parse, as Bitcoin
 -- Core refuses such a @filteradd@ message.
-instance Persist FilterAdd where
+instance Serial FilterAdd where
   get = do
     dat <- getVarIntBytes
     when (BS.length dat > maxFilterAddSize) $

@@ -26,7 +26,7 @@ dependencies:
   # its master commit, which stack.yaml and flake.nix pin: the version
   # number there is still that of the last release
   - haskoin-core >= 4.0 && < 5.1
-  - persist >= 1.0 && < 1.1
+  - bytewise >= 0.1 && < 0.2
   - text >= 2.0 && < 2.2
 library:
   source-dirs: src

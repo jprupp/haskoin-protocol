@@ -94,16 +94,16 @@ import Control.Monad (forM_, liftM2, replicateM, unless, when)
 import Data.Bits (shiftL, shiftR, (.|.))
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as B
+import Data.Bytewise
 import Data.Int (Int32, Int64)
-import Data.Persist
 import Data.String
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE
 import Data.Word (Word16, Word32, Word64, Word8)
+import GHC.ByteOrder qualified as Host
 import GHC.Generics (Generic)
 import Haskoin.Crypto.Hash
 import Haskoin.Network.Common
-import Haskoin.Util.Helpers (isEmpty)
 import Network.Socket (SockAddr (..))
 import Text.Read qualified as R
 
@@ -120,7 +120,7 @@ newtype Addr = Addr
   deriving newtype (NFData)
 
 -- | A message with more than 'maxAddrSize' entries fails the parse.
-instance Persist Addr where
+instance Serial Addr where
   get = Addr <$> getVarIntListMax "addr" maxAddrSize action
     where
       action = liftM2 (,) (getLE @Word32) get
@@ -207,7 +207,7 @@ data NetworkAddressV2 = NetworkAddressV2
 -- length: BIP 155 says that clients "MUST ignore them on receive", and
 -- Bitcoin Core skips them without failing the message. A caller must not
 -- relay a Tor v2 entry.
-instance Persist NetworkAddressV2 where
+instance Serial NetworkAddressV2 where
   get = do
     time <- getLE @Word32
     VarInt services <- get
@@ -250,7 +250,7 @@ newtype AddrV2 = AddrV2
 
 -- | A message with more than 'maxAddrSize' entries fails the parse, as BIP
 -- 155 asks ("Clients SHOULD reject messages with more addresses").
-instance Persist AddrV2 where
+instance Serial AddrV2 where
   get = AddrV2 <$> getVarIntListMax "addrv2" maxAddrSize get
   put (AddrV2 xs) = putVarIntList put xs
 
@@ -314,7 +314,7 @@ data Alert = Alert
   }
   deriving (Eq, Show, Read, Generic, NFData)
 
-instance Persist Alert where
+instance Serial Alert where
   get = Alert <$> get <*> get
   put (Alert p s) = put p >> put s
 
@@ -327,7 +327,7 @@ newtype FeeFilter = FeeFilter
   deriving (Eq, Show, Read, Generic)
   deriving newtype (NFData)
 
-instance Persist FeeFilter where
+instance Serial FeeFilter where
   get = FeeFilter <$> getLE @Word64
   put (FeeFilter r) = putLE @Word64 r
 
@@ -346,7 +346,7 @@ newtype GetData = GetData
   deriving newtype (NFData)
 
 -- | A message with more than 'maxInvSize' entries fails the parse.
-instance Persist GetData where
+instance Serial GetData where
   get = GetData <$> getVarIntListMax "getdata" maxInvSize get
 
   put (GetData xs) = do
@@ -364,7 +364,7 @@ newtype Inv = Inv
   deriving newtype (NFData)
 
 -- | A message with more than 'maxInvSize' entries fails the parse.
-instance Persist Inv where
+instance Serial Inv where
   get = Inv <$> getVarIntListMax "inv" maxInvSize get
 
   put (Inv xs) = do
@@ -396,7 +396,7 @@ data InvType
     InvType Word32
   deriving (Eq, Show, Read, Generic, NFData)
 
-instance Persist InvType where
+instance Serial InvType where
   get = go =<< getLE @Word32
     where
       go x =
@@ -437,7 +437,7 @@ data InvVector = InvVector
   }
   deriving (Eq, Show, Generic, NFData)
 
-instance Persist InvVector where
+instance Serial InvVector where
   get = InvVector <$> get <*> get
   put (InvVector t h) = put t >> put h
 
@@ -448,7 +448,7 @@ newtype HostAddress
   deriving (Eq, Show, Ord, Generic)
   deriving newtype (NFData)
 
-instance Persist HostAddress where
+instance Serial HostAddress where
   put (HostAddress bs) = putByteString bs
   get = HostAddress <$> getByteString 18
 
@@ -488,9 +488,22 @@ putSockAddr (SockAddrInet p a) = do
   putBE @Word32 0x00000000
   putBE @Word32 0x00000000
   putBE @Word32 0x0000ffff
-  putHE @Word32 a
+  putHostAddress a
   putBE @Word16 (fromIntegral p)
 putSockAddr _ = error "Invalid address type"
+
+-- | An IPv4 address of the network library is a word whose bytes in memory are the octets of the
+-- address in order: written in the byte order of the host, they come out in
+-- order.
+putHostAddress :: Word32 -> Put ()
+putHostAddress a = case Host.targetByteOrder of
+  Host.LittleEndian -> putLE @Word32 a
+  Host.BigEndian -> putBE @Word32 a
+
+getHostAddress :: Get Word32
+getHostAddress = case Host.targetByteOrder of
+  Host.LittleEndian -> getLE @Word32
+  Host.BigEndian -> getBE @Word32
 
 getSockAddr :: Get SockAddr
 getSockAddr = do
@@ -499,7 +512,7 @@ getSockAddr = do
   c <- getBE @Word32
   if a == 0x00000000 && b == 0x00000000 && c == 0x0000ffff
     then do
-      d <- getHE @Word32
+      d <- getHostAddress
       p <- getBE @Word16
       return $ SockAddrInet (fromIntegral p) d
     else do
@@ -507,7 +520,7 @@ getSockAddr = do
       p <- getBE @Word16
       return $ SockAddrInet6 (fromIntegral p) 0 (a, b, c, d) 0
 
-instance Persist NetworkAddress where
+instance Serial NetworkAddress where
   get = NetworkAddress <$> getLE @Word64 <*> get
   put (NetworkAddress s a) = putLE @Word64 s >> put a
 
@@ -522,7 +535,7 @@ newtype NotFound = NotFound
   deriving (Eq, Show, Generic)
   deriving newtype (NFData)
 
-instance Persist NotFound where
+instance Serial NotFound where
   get = NotFound <$> getVarIntList get
 
   put (NotFound xs) = do
@@ -547,11 +560,11 @@ newtype Pong = Pong
   deriving (Eq, Show, Read, Generic)
   deriving newtype (NFData)
 
-instance Persist Ping where
+instance Serial Ping where
   get = Ping <$> getLE @Word64
   put (Ping n) = putLE @Word64 n
 
-instance Persist Pong where
+instance Serial Pong where
   get = Pong <$> getLE @Word64
   put (Pong n) = putLE @Word64 n
 
@@ -662,7 +675,7 @@ instance Read RejectCode where
         R.Ident "RejectCode" <- R.lexP
         RejectCode <$> R.step R.readPrec
 
-instance Persist RejectCode where
+instance Serial RejectCode where
   get = RejectCode <$> get @Word8
   put code = put @Word8 code.get
 
@@ -671,7 +684,7 @@ reject :: MessageCommand -> RejectCode -> ByteString -> Reject
 reject cmd code reason =
   Reject cmd code (VarString reason) Nothing
 
-instance Persist Reject where
+instance Serial Reject where
   get =
     get >>= \(VarString bs) ->
       Reject (stringToCommand bs)
@@ -700,7 +713,7 @@ data SendTxRcncl = SendTxRcncl
   }
   deriving (Eq, Show, Read, Generic, NFData)
 
-instance Persist SendTxRcncl where
+instance Serial SendTxRcncl where
   get = SendTxRcncl <$> getLE @Word32 <*> getLE @Word64
   put (SendTxRcncl v s) = putLE @Word32 v >> putLE @Word64 s
 
@@ -778,7 +791,7 @@ data Version = Version
 -- | A user agent longer than 'maxUserAgentLength' fails the parse. The relay
 -- flag is 'True' when the message ends before it, as for peers that predate
 -- BIP 37.
-instance Persist Version where
+instance Serial Version where
   get =
     Version
       <$> (fromIntegral <$> getLE @Word32)
@@ -880,7 +893,7 @@ instance Read MessageCommand where
 -- a byte other than NUL after it, as @IsMessageTypeValid@ does in Bitcoin
 -- Core. Serializing a name longer than twelve bytes, or with a byte outside
 -- printable ASCII, is an error.
-instance Persist MessageCommand where
+instance Serial MessageCommand where
   get = do
     bs <- getByteString 12
     either fail (return . stringToCommand) (unpackCommand bs)
