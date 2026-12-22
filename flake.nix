@@ -16,25 +16,25 @@
     # haskoin-core 5 is not released: its master commit (see stack.yaml),
     # and the libraries of the owner at the commits that it pins
     haskoin-core = {
-      url = "github:jprupp/haskoin-core/d66e9499d13840edf839d02f80775e81f8e813c6";
+      url = "github:jprupp/haskoin-core/3af5dda497c21336ec8c628a1c9b4cdf373f546c";
       flake = false;
     };
     murmur3 = {
-      url = "github:jprupp/murmur3/ff58a70e3914dde118fd1537ce0defb3d21fef9f";
+      url = "github:jprupp/murmur3/da9625037629036d5673f15426356dda23fb75a1";
       flake = false;
     };
     secp256k1-haskell = {
-      url = "github:jprupp/secp256k1-haskell/ddde2cd669733c70e7beed25be17734c75504b0b";
+      url = "github:jprupp/secp256k1-haskell/d6d745585d3fd6656b06782eefde4122a318f812";
       flake = false;
     };
     warpy = {
-      url = "github:jprupp/warpy/d6a72ea6cb0f05ad1616aa33cb676c3a0f5406ff";
+      url = "github:jprupp/warpy/90616846695bda9c532151e90fa6045dba3d91ca";
       flake = false;
     };
     # a test library of haskoin-core, which its Nix expression names even
     # with its tests off
     testbed = {
-      url = "github:jprupp/testbed/166ec17d90a5c3183586526ddf9ee0110b22300a";
+      url = "github:jprupp/testbed/365615f756d9a3f7bfa3cc22fd786b8ec8286429";
       flake = false;
     };
   };

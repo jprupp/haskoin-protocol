@@ -3,12 +3,12 @@ resolver: nightly-2026-12-18
 # same), and the libraries of the owner at the commits that it pins
 extra-deps:
   - git: https://github.com/jprupp/haskoin-core
-    commit: d66e9499d13840edf839d02f80775e81f8e813c6
+    commit: 3af5dda497c21336ec8c628a1c9b4cdf373f546c
   - git: https://github.com/jprupp/murmur3
-    commit: ff58a70e3914dde118fd1537ce0defb3d21fef9f
+    commit: da9625037629036d5673f15426356dda23fb75a1
   - git: https://github.com/jprupp/secp256k1-haskell
-    commit: ddde2cd669733c70e7beed25be17734c75504b0b
+    commit: d6d745585d3fd6656b06782eefde4122a318f812
   - git: https://github.com/jprupp/warpy
-    commit: d6a72ea6cb0f05ad1616aa33cb676c3a0f5406ff
+    commit: 90616846695bda9c532151e90fa6045dba3d91ca
 nix:
   packages: [secp256k1, pkg-config, zlib]
