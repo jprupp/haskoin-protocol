@@ -16,12 +16,12 @@
     # haskoin-core 5 is not released: its commit on own-serial (see stack.yaml),
     # and the libraries of the owner at the commits that it pins
     haskoin-core = {
-      url = "github:jprupp/haskoin-core/89051633c7f6103a739a8d25a3dcea67d41722cd";
+      url = "github:jprupp/haskoin-core/1407a58cd317c52bef25ad8ac4071c9b725a32ba";
       flake = false;
     };
     # TEMPORARY: bytewise, from its branch first-release until it is on Hackage.
     bytewise = {
-      url = "github:jprupp/bytewise/f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9";
+      url = "github:jprupp/bytewise/fe45fa16a74f89222ec010f3986bed4ff486966f";
       flake = false;
     };
     murmur3 = {
@@ -33,7 +33,7 @@
       flake = false;
     };
     warpy = {
-      url = "github:jprupp/warpy/90616846695bda9c532151e90fa6045dba3d91ca";
+      url = "github:jprupp/warpy/037a8d709e2d33552dbf2177eae59708a44bea0a";
       flake = false;
     };
     # a test library of haskoin-core, which its Nix expression names even

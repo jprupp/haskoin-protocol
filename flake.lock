@@ -3,34 +3,34 @@
     "bytewise": {
       "flake": false,
       "locked": {
-        "lastModified": 1797951680,
-        "narHash": "sha256-MIjuqo5ZMPGuC8YBysfam+y/3OsJ+4CbJvwURL2IFss=",
+        "lastModified": 1798048950,
+        "narHash": "sha256-8urDeu5g9jbhrbAqSBQShzEYzufFCj4TnJstYGGdx28=",
         "owner": "jprupp",
         "repo": "bytewise",
-        "rev": "f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9",
+        "rev": "fe45fa16a74f89222ec010f3986bed4ff486966f",
         "type": "github"
       },
       "original": {
         "owner": "jprupp",
         "repo": "bytewise",
-        "rev": "f8c5e6a2c3bc0f2a058a7d766c8dcfc50fa56ff9",
+        "rev": "fe45fa16a74f89222ec010f3986bed4ff486966f",
         "type": "github"
       }
     },
     "haskoin-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797952119,
-        "narHash": "sha256-1cdn7Xw/E8ZHABQSA4DeSLRP2AUghclqF8HdfuAAcT8=",
+        "lastModified": 1798058548,
+        "narHash": "sha256-l3GwD/gdVB0NqeJCJTEPirKPl2Sc2zOUY6jK2rXg/pk=",
         "owner": "jprupp",
         "repo": "haskoin-core",
-        "rev": "89051633c7f6103a739a8d25a3dcea67d41722cd",
+        "rev": "1407a58cd317c52bef25ad8ac4071c9b725a32ba",
         "type": "github"
       },
       "original": {
         "owner": "jprupp",
         "repo": "haskoin-core",
-        "rev": "89051633c7f6103a739a8d25a3dcea67d41722cd",
+        "rev": "1407a58cd317c52bef25ad8ac4071c9b725a32ba",
         "type": "github"
       }
     },
@@ -115,11 +115,11 @@
     },
     "tools": {
       "locked": {
-        "lastModified": 1797880740,
-        "narHash": "sha256-slRebvKPIuB8AgBJJbcvXFkFH1yOCFDIZC0URcSCM4k=",
+        "lastModified": 1798057214,
+        "narHash": "sha256-FXRYD4U7a1L3AofuYWP9552W7J26MjTrtn6jBmK7XWQ=",
         "owner": "jprupp",
         "repo": "tools",
-        "rev": "2c4457917e81fce0fe8b33ad671d671dd5a1687f",
+        "rev": "c1544ffb3c62984b6c5947d30e7d7827aa87c3e0",
         "type": "github"
       },
       "original": {
@@ -131,17 +131,17 @@
     "warpy": {
       "flake": false,
       "locked": {
-        "lastModified": 1797899752,
-        "narHash": "sha256-VM0ycMCND4rldso71aWT9uXwSD76Qrg3QqQ7OsIN6pM=",
+        "lastModified": 1798058397,
+        "narHash": "sha256-Zm54LxmPVRIWnITnBuTwIa+sbXZlFpSDrdf/jFqN3ws=",
         "owner": "jprupp",
         "repo": "warpy",
-        "rev": "90616846695bda9c532151e90fa6045dba3d91ca",
+        "rev": "037a8d709e2d33552dbf2177eae59708a44bea0a",
         "type": "github"
       },
       "original": {
         "owner": "jprupp",
         "repo": "warpy",
-        "rev": "90616846695bda9c532151e90fa6045dba3d91ca",
+        "rev": "037a8d709e2d33552dbf2177eae59708a44bea0a",
         "type": "github"
       }
     }
