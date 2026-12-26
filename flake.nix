@@ -13,33 +13,33 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # lib.haskellFlake, which makes the outputs
     tools.url = "github:jprupp/tools";
-    # haskoin-core 5 is not released: its commit on own-serial (see stack.yaml),
+    # haskoin-core 5 is not released: its commit on master (see stack.yaml),
     # and the libraries of the owner at the commits that it pins
     haskoin-core = {
-      url = "github:jprupp/haskoin-core/0ae3a00588f26055862e8fa0a06208f794659b98";
+      url = "github:jprupp/haskoin-core/404637d62a2041142754d22357c0299e4216b4b8";
       flake = false;
     };
-    # TEMPORARY: bytewise, from its branch first-release until it is on Hackage.
+    # TEMPORARY: bytewise, from its master until it is on Hackage.
     bytewise = {
-      url = "github:jprupp/bytewise/3fcf66a455f68fe3ec12b117da6f051521039504";
+      url = "github:jprupp/bytewise/cd07ecdc6c05714a00aa9627bf8fa719561c0c48";
       flake = false;
     };
     murmur3 = {
-      url = "github:jprupp/murmur3/3d74585a828e3591ceac3085e7be143c2b9950c7";
+      url = "github:jprupp/murmur3/3efcd8219160793aa229c207e7e624809df1a8da";
       flake = false;
     };
     secp256k1-haskell = {
-      url = "github:jprupp/secp256k1-haskell/da72bd2700a07d8a3e2f3bf43ca09d993c97059f";
+      url = "github:jprupp/secp256k1-haskell/1a9ccad67f91fb8dd04171ad297a79c71558ad36";
       flake = false;
     };
     warpy = {
-      url = "github:jprupp/warpy/40e9c7b329ac0dc53554bead99d2dfa6b09ffff8";
+      url = "github:jprupp/warpy/f689ee577f699272eba37474fb4be48b81acc625";
       flake = false;
     };
     # a test library of haskoin-core, which its Nix expression names even
     # with its tests off
     testbed = {
-      url = "github:jprupp/testbed/72d4463689d405a73a798aadb05620a32197803d";
+      url = "github:jprupp/testbed/90997e00be94abf22e39493ec875cdff1e096160";
       flake = false;
     };
   };

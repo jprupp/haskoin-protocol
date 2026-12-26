@@ -1,19 +1,18 @@
 resolver: nightly-2026-12-26
 # haskoin-core 5 is not released: its commit (flake.nix pins the same), and
 # the libraries of the owner at the commits that it pins.
-# TEMPORARY: haskoin-core is on its branch own-serial and bytewise on its
-# branch first-release (until it is on Hackage); at their release, replace
+# TEMPORARY: haskoin-core and bytewise come from their masters; at their release, replace
 # the entries with the versions on Hackage, and the git inputs of flake.nix.
 extra-deps:
   - git: https://github.com/jprupp/haskoin-core
-    commit: 0ae3a00588f26055862e8fa0a06208f794659b98
+    commit: 404637d62a2041142754d22357c0299e4216b4b8
   - git: https://github.com/jprupp/bytewise
-    commit: 3fcf66a455f68fe3ec12b117da6f051521039504
+    commit: cd07ecdc6c05714a00aa9627bf8fa719561c0c48
   - git: https://github.com/jprupp/murmur3
-    commit: 3d74585a828e3591ceac3085e7be143c2b9950c7
+    commit: 3efcd8219160793aa229c207e7e624809df1a8da
   - git: https://github.com/jprupp/secp256k1-haskell
-    commit: da72bd2700a07d8a3e2f3bf43ca09d993c97059f
+    commit: 1a9ccad67f91fb8dd04171ad297a79c71558ad36
   - git: https://github.com/jprupp/warpy
-    commit: 40e9c7b329ac0dc53554bead99d2dfa6b09ffff8
+    commit: f689ee577f699272eba37474fb4be48b81acc625
 nix:
   packages: [secp256k1, pkg-config, zlib]
