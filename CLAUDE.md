@@ -29,8 +29,8 @@ or a newer snapshot unless Jean-Pierre asks for it. Read
   A timeout is a backstop against a hang, and its expiry is a failure.
   Polling, when needed, backs off in tens to hundreds of milliseconds and
   lives in a module named `*Backoff.hs`. `threadDelay` has legitimate uses;
-  avoid it, don't forbid it. CI's `test-timing` check flags a sleep or
-  clock read in the tests.
+  avoid it, don't forbid it. `haskell-dev test` warns of a sleep or
+  clock read that a change adds to the tests.
 
 ## Documentation
 
